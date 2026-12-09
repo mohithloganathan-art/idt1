@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Agri Nova – Smart Farming, Better Tomorrow</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="AI powered crop recommendation and complete farming solution.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌱</text></svg>">
+<style>
+:root{--g9:#14532d;--g7:#2e7d32;--g5:#4caf50;--g1:#e8f5e9;--soil:#8a5a2b;--sun:#f5b301;--ink:#16241a;--bg:#f4faf0;--card:#fff;--line:#d6e6d3}
+@media(prefers-color-scheme:dark){:root{--ink:#e6f2e6;--bg:#0f1c13;--card:#172a1d;--line:#27432f;--g1:#1d3a25}}
+*{box-sizing:border-box;margin:0}
+body{font:16px/1.5 "Trebuchet MS","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding-bottom:70px}
+header{background:linear-gradient(135deg,var(--g9),var(--g7));color:#fff;padding:22px 16px;text-align:center}
+header h1{font:800 2rem Georgia,serif}header p{opacity:.9}
+main{max-width:760px;margin:auto;padding:16px}
+.view{display:none}.view.on{display:block}
+h2{margin:6px 0 12px;color:var(--g7)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+label{display:block;font-weight:600;margin:10px 0 4px}
+input,select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit}
+.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+button.btn{background:var(--g7);color:#fff;border:0;border-radius:24px;padding:12px 20px;font:700 1rem inherit;cursor:pointer;width:100%;margin-top:12px}
+button.btn:hover{background:var(--g9)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center;cursor:pointer;font-weight:700}
+.tile span{display:block;font-size:2rem}
+.big{font-size:2.2rem;font-weight:800;color:var(--g7)}
+.up{color:var(--g5);font-weight:700}
+ul.t{list-style:none;padding:0}ul.t li{padding:8px 0;border-bottom:1px solid var(--line)}ul.t li::before{content:"✔ ";color:var(--g5)}
+.bar{height:12px;background:var(--g1);border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:#2196f3}
+.chat{max-height:300px;overflow:auto}
+.msg{padding:8px 12px;border-radius:12px;margin:6px 0;max-width:85%}.u{background:var(--g1);margin-left:auto}.b{background:var(--card);border:1px solid var(--line)}
+nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--line);display:flex;overflow-x:auto}
+nav button{flex:1;min-width:64px;background:none;border:0;padding:8px 4px;color:var(--ink);font:600 .72rem inherit;cursor:pointer}
+nav button b{display:block;font-size:1.3rem}nav button.on{color:var(--g7);border-top:3px solid var(--g7)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun)}
+.hero{text-align:center;padding:24px 12px}.hero .big{font-size:1.5rem}
+</style>
+</head>
+<body>
+<header><h1>🌿 Agri Nova</h1><p>Smart Farming, Better Tomorrow</p><small id="st">Checking AI server…</small></header>
+<main>
+
+<section class="view on" id="home">
+ <div class="hero card"><div class="big">Grow Smart. Farm Better.</div><p>AI powered crop recommendation and complete farming solution.</p>
+ <button class="btn" onclick="go('crop')">Get Started</button></div>
+ <div class="grid">
+  <div class="tile" onclick="go('crop')"><span>🌾</span>Crop Recommendation</div>
+  <div class="tile" onclick="go('disease')"><span>🍃</span>Disease Detection</div>
+  <div class="tile" onclick="go('weather')"><span>⛅</span>Weather</div>
+  <div class="tile" onclick="go('market')"><span>💹</span>Market Prices</div>
+  <div class="tile" onclick="go('ai')"><span>🤖</span>AI Assistant</div>
+  <div class="tile" onclick="go('irrig')"><span>💧</span>Smart Irrigation</div>
+  <div class="tile" onclick="go('profit')"><span>₹</span>Profit Calculator</div>
+  <div class="tile" onclick="go('schemes')"><span>🏛️</span>Govt. Schemes</div>
+ </div>
+</section>
+
+<section class="view" id="crop">
+ <h2>Farm Details</h2>
+ <div class="card">
+  <label>Location</label><input id="loc" value="Bengaluru">
+  <div class="row">
+   <div><label>Soil type</label><select id="soil"><option>Red Soil</option><option>Black Soil</option><option>Alluvial Soil</option><option>Sandy Soil</option></select></div>
+   <div><label>Soil pH</label><input id="ph" type="number" step="0.1" value="6.5"></div>
+   <div><label>Season</label><select id="season"><option>Kharif</option><option>Rabi</option><option>Zaid</option></select></div>
+   <div><label>Water availability</label><select id="water"><option>Low</option><option selected>Moderate</option><option>High</option></select></div>
+  </div>
+  <div class="row"><div><label>N</label><input id="n" type="number" value="90"></div><div><label>P</label><input id="p" type="number" value="42"></div><div><label>K</label><input id="k" type="number" value="43"></div></div>
+  <button class="btn" onclick="recommend()">Get Recommendation</button>
+ </div>
+ <div id="rec"></div>
+</section>
+
+<section class="view" id="disease">
+ <h2>Disease Detection</h2>
+ <div class="card"><label>Upload a leaf photo</label><input type="file" id="leaf" accept="image/*" onchange="scan()">
+ <img id="prev" alt="" style="max-width:100%;border-radius:12px;margin-top:10px;display:none">
+ <div id="dres"></div>
+ <p style="font-size:.85rem;opacity:.7;margin-top:8px">Demo result. Connect a real AI model API for live detection.</p></div>
+</section>
+
+<section class="view" id="weather">
+ <h2>Weather Forecast</h2>
+ <div class="card"><div class="big" id="wt">Loading…</div><p id="wd"></p><div class="row" id="wf"></div></div>
+</section>
+
+<section class="view" id="market">
+ <h2>Market Prices</h2>
+ <div class="card"><ul id="mp" class="t"></ul><p style="font-size:.85rem;opacity:.7">Sample prices. Replace with a live mandi API.</p></div>
+</section>
+
+<section class="view" id="ai">
+ <h2>Ask Agri AI</h2>
+ <div class="card"><div class="chat" id="chat"><div class="msg b">Hi! Ask me about crops, water, pests or manure.</div></div>
+ <div class="row" style="grid-template-columns:1fr auto;margin-top:8px"><input id="q" placeholder="Which crop is best for low water?" onkeydown="if(event.key==='Enter')ask()"><button class="btn" style="margin:0;width:auto" onclick="ask()">Send</button></div></div>
+</section>
+
+<section class="view" id="irrig">
+ <h2>Smart Irrigation</h2>
+ <div class="card"><label>Soil moisture: <b id="mv">32</b>%</label><input type="range" id="moist" min="0" max="100" value="32" oninput="irr()">
+ <div class="bar" style="margin:10px 0"><i id="mb" style="width:32%"></i></div><div id="ir" class="big"></div><p id="it"></p></div>
+ <h2>Soil Testing</h2>
+ <div class="card"><p>NPK: N 90 · P 42 · K 43 &nbsp;|&nbsp; pH 6.5</p><button class="btn" onclick="fert()">Get Fertilizer Suggestion</button><p id="ft" style="margin-top:8px"></p></div>
+</section>
+
+<section class="view" id="profit">
+ <h2>Profit Calculator</h2>
+ <div class="card"><div class="row"><div><label>Total cost (₹)</label><input id="cost" type="number" value="3000"></div><div><label>Expected price (₹/kg)</label><input id="price" type="number" value="22"></div><div><label>Yield (kg)</label><input id="yld" type="number" value="250"></div></div>
+ <button class="btn" onclick="calc()">Calculate</button><div class="big" id="pr" style="margin-top:10px"></div></div>
+</section>
+
+<section class="view" id="schemes">
+ <h2>Government Schemes</h2>
+ <div class="card"><ul class="t">
+  <li><b>PM-KISAN</b> – Farmer income support</li><li><b>Soil Health Card</b> – Free soil testing reports</li>
+  <li><b>Kisan Credit Card</b> – Easy farm credit</li><li><b>Fasal Bima Yojana</b> – Crop insurance</li></ul></div>
+ <h2>Farming Tips</h2>
+ <div class="card"><ul class="t"><li>Choose suitable crops for your soil.</li><li>Use water wisely.</li><li>Prevent pests naturally.</li><li>Use organic manure.</li><li>Follow crop rotation.</li></ul></div>
+</section>
+
+<section class="view" id="more">
+ <h2>Farm History</h2>
+ <div class="card"><ul class="t" id="hist"></ul></div>
+ <h2>Settings</h2>
+ <div class="card"><label>Language</label><select><option>English</option><option>ಕನ್ನಡ</option></select>
+ <label><input type="checkbox" checked style="width:auto"> Notifications</label>
+ <label><input type="checkbox" checked style="width:auto"> Offline mode</label></div>
+</section>
+</main>
+
+<nav id="nav">
+ <button data-v="home" class="on"><b>🏠</b>Home</button><button data-v="crop"><b>🌾</b>Crops</button><button data-v="disease"><b>🍃</b>Disease</button>
+ <button data-v="weather"><b>⛅</b>Weather</button><button data-v="market"><b>💹</b>Market</button><button data-v="ai"><b>🤖</b>AI</button>
+ <button data-v="irrig"><b>💧</b>Irrigation</button><button data-v="profit"><b>₹</b>Profit</button><button data-v="schemes"><b>🏛️</b>Schemes</button><button data-v="more"><b>⋯</b>More</button>
+</nav>
+
+<script>
+const $=id=>document.getElementById(id);
+function go(v){document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id===v));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));scrollTo(0,0);
+ if(v==='weather')weather();}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.v)};
+
+async function weather(){
+ try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=12.97&longitude=77.59&current=temperature_2m,relative_humidity_2m,wind_speed_10m&daily=temperature_2m_max,precipitation_probability_max&timezone=auto');
+ const d=await r.json();$('wt').textContent='📍 Bengaluru · '+Math.round(d.current.temperature_2m)+'°C';
+ $('wd').textContent='Humidity '+d.current.relative_humidity_2m+'% · Wind '+d.current.wind_speed_10m+' km/h';
+ $('wf').innerHTML=d.daily.time.slice(0,4).map((t,i)=>`<div class="tile">${new Date(t).toLocaleDateString('en',{weekday:'short'})}<br>${Math.round(d.daily.temperature_2m_max[i])}°C<br>🌧 ${d.daily.precipitation_probability_max[i]}%</div>`).join('')}
+ catch(e){$('wt').textContent='28°C Partly Cloudy';$('wd').textContent='Humidity 68% · Wind 12 km/h (offline sample)'}
+}
+
+const prices=[['🍅 Tomato',28],['🌶️ Chilli',60],['🍆 Brinjal',32],['🌾 Paddy',22]];
+$('mp').innerHTML=prices.map(p=>`<li style="list-style:none;display:flex;justify-content:space-between">${p[0]}<span>₹${p[1]}/kg <span class="up">↗</span></span></li>`).join('');
+
+function irr(){const v=+$('moist').value;$('mv').textContent=v;$('mb').style.width=v+'%';
+ $('ir').textContent=v<30?'Irrigate today':v<45?'Irrigation needed in 2 days':'No irrigation needed';
+ $('it').textContent=v<45?'Tip: provide water in the next 2 days.':'Soil moisture is healthy.'}
+irr();
+function fert(){$('ft').textContent='N 90, P 42, K 43 is balanced. Add 20 kg/acre urea at tillering and compost before sowing.'}
+function calc(){const r=$('yld').value*$('price').value-$('cost').value;$('pr').textContent='Expected profit: ₹'+r.toLocaleString('en-IN')}
+$('hist').innerHTML='<li>Rice (2025-26) – Yield: 28 qtl</li><li>Wheat (2024-25) – Yield: 24 qtl</li>';
+</script>
+<script>
+/* Real AI features: call /api/ai (serverless function) */
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const li=a=>(a||[]).map(x=>`<li>${esc(x)}</li>`).join('');
+async function api(body){const r=await fetch('/api/ai',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ let d;try{d=await r.json()}catch(e){throw new Error('Server not reachable. Deploy on Vercel with the api folder.')}
+ if(!r.ok)throw new Error(d.error||'Request failed');return d}
+const fail=e=>`<div class="card" style="border-color:#e57373">⚠ ${esc(e.message)}</div>`;
+
+async function recommend(){
+ const farm={location:$('loc').value,soil:$('soil').value,ph:$('ph').value,season:$('season').value,water:$('water').value,N:$('n').value,P:$('p').value,K:$('k').value};
+ $('rec').innerHTML='<div class="card">🌱 Analysing your farm…</div>';
+ try{const d=await api({task:'crop',farm});
+  $('rec').innerHTML=`<div class="card"><div class="big">✅ ${esc(d.crop)}</div><h3>Why ${esc(d.crop)}?</h3><ul class="t">${li(d.why)}</ul>
+  <p><b>Growing season:</b> ${esc(d.season)}<br><b>Water required:</b> ${esc(d.water)}<br><b>Expected yield:</b> ${esc(d.yield)}<br><b>Market price:</b> ${esc(d.price)}</p>
+  <h3>Care tips</h3><ul class="t">${li(d.tips)}</ul><p><b>Other options:</b> ${esc((d.alternatives||[]).join(', '))}</p></div>`;
+ }catch(e){$('rec').innerHTML=fail(e)}
+}
+
+function toJpeg(file){return new Promise((ok,no)=>{const im=new Image();im.onload=()=>{const m=1000,s=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');
+ c.width=im.width*s;c.height=im.height*s;c.getContext('2d').drawImage(im,0,0,c.width,c.height);ok(c.toDataURL('image/jpeg',.8).split(',')[1])};im.onerror=no;im.src=URL.createObjectURL(file)})}
+
+async function scan(){
+ const f=$('leaf').files[0];if(!f)return;const i=$('prev');i.src=URL.createObjectURL(f);i.style.display='block';
+ $('dres').innerHTML='<div class="card">🔍 Checking the leaf…</div>';
+ try{const d=await api({task:'disease',image:await toJpeg(f)});
+  const bad=d.healthy===false;
+  $('dres').innerHTML=`<div class="card" style="margin-top:10px;border-color:${bad?'#e57373':'#81c784'}"><b>${d.healthy===null?'❓':bad?'⚠':'✅'} ${esc(d.plant)} – ${esc(d.disease)}</b> <small>(confidence: ${esc(d.confidence)})</small>
+  <h3>Symptoms</h3><ul class="t">${li(d.symptoms)}</ul><h3>Treatment</h3><ul class="t">${li(d.treatment)}</ul><h3>Prevention</h3><ul class="t">${li(d.prevention)}</ul>
+  <p style="font-size:.85rem;opacity:.7">AI diagnosis can be wrong. Confirm with a local agriculture officer before spraying.</p></div>`;
+ }catch(e){$('dres').innerHTML=fail(e)}
+}
+
+const hist=[];
+async function ask(){
+ const q=$('q').value.trim();if(!q)return;const c=$('chat');
+ c.insertAdjacentHTML('beforeend','<div class="msg u"></div>');c.lastChild.textContent=q;$('q').value='';
+ hist.push({role:'user',content:q});
+ c.insertAdjacentHTML('beforeend','<div class="msg b">…</div>');const m=c.lastChild;c.scrollTop=c.scrollHeight;
+ try{const d=await api({task:'chat',history:hist});m.textContent=d.reply;hist.push({role:'assistant',content:d.reply})}
+ catch(e){m.textContent='⚠ '+e.message;hist.pop()}
+ c.scrollTop=c.scrollHeight;
+}
+fetch('/api/ai').then(r=>r.json()).then(d=>{$('st').textContent=d.keyConfigured?'● AI online (v2)':'● AI server found, but ANTHROPIC_API_KEY is missing in Vercel'}).catch(()=>{$('st').textContent='● AI server not found: upload api/ai.js and redeploy'});
+</script>
+</body>
+</html>
